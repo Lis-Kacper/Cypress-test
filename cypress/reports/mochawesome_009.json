@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-11-22T12:56:20.926Z",
+    "end": "2025-11-22T12:56:22.877Z",
+    "duration": 1951,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d340b5af-5ace-470d-b088-dc01a23d54dd",
+      "title": "",
+      "fullFile": "cypress/e2e/signup.cy.js",
+      "file": "cypress/e2e/signup.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5b8831ec-3438-468f-ae3c-b8adc5aa911f",
+          "title": "Rejestracja",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "poprawna rejestracja nowego użytkownika",
+              "fullTitle": "Rejestracja poprawna rejestracja nowego użytkownika",
+              "timedOut": null,
+              "duration": 1920,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const user = 'user' + Date.now();\nconst pass = 'Test123!';\ncy.visit('https://demoblaze.com');\n// otwarcie modalu rejestracji\ncy.get('#signin2').should('be.visible').click();\n// upewniamy się że modal jest widoczny\ncy.get('#signInModal', {\n  timeout: 10000\n}).should('be.visible');\n// uzupełniamy formularz\ncy.get('#sign-username').type(user);\ncy.get('#sign-password').type(pass);\n// klikamy w Sign up\ncy.get('#signInModal .btn-primary').contains('Sign up').click({\n  force: true\n});\n// obsługa alertu\ncy.on('window:alert', tekst => {\n  expect(tekst).to.include('Sign up successful.');\n});",
+              "err": {},
+              "uuid": "32e0a1b8-5116-41f0-a482-19b4cff1b0e1",
+              "parentUUID": "5b8831ec-3438-468f-ae3c-b8adc5aa911f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "32e0a1b8-5116-41f0-a482-19b4cff1b0e1"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1920,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

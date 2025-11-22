@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2025-11-22T12:56:05.087Z",
+    "end": "2025-11-22T12:56:10.332Z",
+    "duration": 5245,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6dd26cba-bdc2-4467-bb65-b88a1f822470",
+      "title": "",
+      "fullFile": "cypress/e2e/checkoput.cy.js",
+      "file": "cypress/e2e/checkoput.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e84b44cf-dc25-499b-8db7-1ccec8f32240",
+          "title": "Demoblaze - Place Order",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Składa zamówienie przez modal Place Order",
+              "fullTitle": "Demoblaze - Place Order Składa zamówienie przez modal Place Order",
+              "timedOut": null,
+              "duration": 5215,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Place Order').click();\ncy.get('#name').type('Adam Kowalski');\ncy.get('#country').type('Poland');\ncy.get('#city').type('Warsaw');\ncy.get('#card').type('4111111111111111');\ncy.get('#month').type('01');\ncy.get('#year').type('2026');\ncy.contains('Purchase').click();\n// demoblaze używa sweetalert — sprawdzamy treść\ncy.get('.sweet-alert').should('be.visible');\ncy.get('.sweet-alert > h2').should('contain', 'Thank you for your purchase!');",
+              "err": {},
+              "uuid": "ed7f0158-4076-4869-8d5e-489360057114",
+              "parentUUID": "e84b44cf-dc25-499b-8db7-1ccec8f32240",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ed7f0158-4076-4869-8d5e-489360057114"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5215,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

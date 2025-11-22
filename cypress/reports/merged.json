@@ -1,0 +1,665 @@
+{
+  "stats": {
+    "suites": 10,
+    "tests": 12,
+    "passes": 12,
+    "pending": 0,
+    "failures": 0,
+    "testsRegistered": 12,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false,
+    "start": "2025-11-22T12:53:57.155Z",
+    "end": "2025-11-22T12:56:22.877Z",
+    "duration": 145722
+  },
+  "results": [
+    {
+      "uuid": "0ecf7ee2-a85d-4a17-a595-e6f53e722740",
+      "title": "",
+      "fullFile": "cypress/e2e/cart.cy.js",
+      "file": "cypress/e2e/cart.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "93235724-cc9a-4284-bc65-c2e06d2a1623",
+          "title": "Demoblaze - Koszyk",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Dodaje produkt do koszyka i weryfikuje",
+              "fullTitle": "Demoblaze - Koszyk Dodaje produkt do koszyka i weryfikuje",
+              "timedOut": null,
+              "duration": 5106,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Add to cart').click();\ncy.on('window:alert', msg => {\n  expect(msg).to.equal('Product added');\n});\ncy.visit('/cart.html');\ncy.get('#tbodyid > tr').should('have.length.greaterThan', 0);",
+              "err": {},
+              "uuid": "3bcfeddb-2bee-4d27-9bd6-152af5659c3d",
+              "parentUUID": "93235724-cc9a-4284-bc65-c2e06d2a1623",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Usuwa produkt z koszyka",
+              "fullTitle": "Demoblaze - Koszyk Usuwa produkt z koszyka",
+              "timedOut": null,
+              "duration": 2730,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Add to cart').click();\ncy.on('window:alert', () => {});\ncy.visit('/cart.html');\ncy.get('#tbodyid > tr').first().within(() => {\n  cy.contains('Delete').click();\n});\ncy.wait(500);\ncy.get('#tbodyid > tr').should('have.length', 0);",
+              "err": {},
+              "uuid": "846761a7-a39e-450c-98bf-ec20ce37bd40",
+              "parentUUID": "93235724-cc9a-4284-bc65-c2e06d2a1623",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3bcfeddb-2bee-4d27-9bd6-152af5659c3d",
+            "846761a7-a39e-450c-98bf-ec20ce37bd40"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 7836,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "e0041fde-5133-48d5-a1f5-989171ec234e",
+      "title": "",
+      "fullFile": "cypress/e2e/checkoput.cy.js",
+      "file": "cypress/e2e/checkoput.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c85ab79b-74e8-4784-ae60-b99d15096377",
+          "title": "Demoblaze - Place Order",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Składa zamówienie przez modal Place Order",
+              "fullTitle": "Demoblaze - Place Order Składa zamówienie przez modal Place Order",
+              "timedOut": null,
+              "duration": 5805,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Place Order').click();\ncy.get('#name').type('Adam Kowalski');\ncy.get('#country').type('Poland');\ncy.get('#city').type('Warsaw');\ncy.get('#card').type('4111111111111111');\ncy.get('#month').type('01');\ncy.get('#year').type('2026');\ncy.contains('Purchase').click();\n// demoblaze używa sweetalert — sprawdzamy treść\ncy.get('.sweet-alert').should('be.visible');\ncy.get('.sweet-alert > h2').should('contain', 'Thank you for your purchase!');",
+              "err": {},
+              "uuid": "b21a172d-440c-41fb-98e4-6be4a9dafa4b",
+              "parentUUID": "c85ab79b-74e8-4784-ae60-b99d15096377",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "b21a172d-440c-41fb-98e4-6be4a9dafa4b"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5805,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "90ec1aa9-0a10-4a77-9683-78631d2e9714",
+      "title": "",
+      "fullFile": "cypress/e2e/login.cy.js",
+      "file": "cypress/e2e/login.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0504d49c-dafe-4b06-a447-7ea8ff22201e",
+          "title": "Logowanie",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "poprawne logowanie użytkownika",
+              "fullTitle": "Logowanie poprawne logowanie użytkownika",
+              "timedOut": null,
+              "duration": 3295,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const user = 'test';\nconst pass = 'test';\ncy.visit('https://demoblaze.com');\n// otwarcie okna logowania\ncy.get('#login2').should('be.visible').click();\n// czekamy aż modal się odsłoni\ncy.get('#logInModal', {\n  timeout: 10000\n}).should('be.visible');\n// wpisujemy dane\ncy.get('#loginusername').clear().type(user);\ncy.get('#loginpassword').clear().type(pass);\n// klikamy login\ncy.get('#logInModal .btn-primary').contains('Log in').click({\n  force: true\n});\n// sprawdzamy czy użytkownik jest zalogowany\ncy.contains(`Welcome ${user}`, {\n  timeout: 10000\n}).should('be.visible');",
+              "err": {},
+              "uuid": "5fe0864a-22e5-4594-8b91-d2687f6c695f",
+              "parentUUID": "0504d49c-dafe-4b06-a447-7ea8ff22201e",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5fe0864a-22e5-4594-8b91-d2687f6c695f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3295,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "7dc868d6-1b5f-49a0-b64d-cbd7b5fdcc4d",
+      "title": "",
+      "fullFile": "cypress/e2e/products.cy.js",
+      "file": "cypress/e2e/products.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b55f292c-15fb-4a80-bffb-c2c8c8e013e2",
+          "title": "Demoblaze - Przegląd produktów",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Filtruje kategorię Laptops i otwiera produkt",
+              "fullTitle": "Demoblaze - Przegląd produktów Filtruje kategorię Laptops i otwiera produkt",
+              "timedOut": null,
+              "duration": 2300,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Laptops').click();\ncy.get('.card-title').should('have.length.greaterThan', 0);\ncy.contains('Sony vaio i5').click();\ncy.get('.name').should('contain', 'Sony vaio i5');\ncy.get('.price-container').should('contain', '$');",
+              "err": {},
+              "uuid": "892d8cba-1998-48ce-8630-921d7f9ca044",
+              "parentUUID": "b55f292c-15fb-4a80-bffb-c2c8c8e013e2",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "892d8cba-1998-48ce-8630-921d7f9ca044"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2300,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "dcbb3ada-4ccb-4c17-a62f-281e6b056cda",
+      "title": "",
+      "fullFile": "cypress/e2e/signup.cy.js",
+      "file": "cypress/e2e/signup.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "0cf8f982-ffe1-49ef-a573-9ed330fe8e47",
+          "title": "Rejestracja",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "poprawna rejestracja nowego użytkownika",
+              "fullTitle": "Rejestracja poprawna rejestracja nowego użytkownika",
+              "timedOut": null,
+              "duration": 2262,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const user = 'user' + Date.now();\nconst pass = 'Test123!';\ncy.visit('https://demoblaze.com');\n// otwarcie modalu rejestracji\ncy.get('#signin2').should('be.visible').click();\n// upewniamy się że modal jest widoczny\ncy.get('#signInModal', {\n  timeout: 10000\n}).should('be.visible');\n// uzupełniamy formularz\ncy.get('#sign-username').type(user);\ncy.get('#sign-password').type(pass);\n// klikamy w Sign up\ncy.get('#signInModal .btn-primary').contains('Sign up').click({\n  force: true\n});\n// obsługa alertu\ncy.on('window:alert', tekst => {\n  expect(tekst).to.include('Sign up successful.');\n});",
+              "err": {},
+              "uuid": "2b76c211-b98f-4dc8-8380-d44430eb9be0",
+              "parentUUID": "0cf8f982-ffe1-49ef-a573-9ed330fe8e47",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2b76c211-b98f-4dc8-8380-d44430eb9be0"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2262,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "4c7ee176-8108-4404-b11f-a146404cb5cd",
+      "title": "",
+      "fullFile": "cypress/e2e/cart.cy.js",
+      "file": "cypress/e2e/cart.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "880803b4-be9b-4378-8afa-fbc156900e80",
+          "title": "Demoblaze - Koszyk",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Dodaje produkt do koszyka i weryfikuje",
+              "fullTitle": "Demoblaze - Koszyk Dodaje produkt do koszyka i weryfikuje",
+              "timedOut": null,
+              "duration": 4439,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Add to cart').click();\ncy.on('window:alert', msg => {\n  expect(msg).to.equal('Product added');\n});\ncy.visit('/cart.html');\ncy.get('#tbodyid > tr').should('have.length.greaterThan', 0);",
+              "err": {},
+              "uuid": "35401196-8df0-4c48-98f8-21ee2597389c",
+              "parentUUID": "880803b4-be9b-4378-8afa-fbc156900e80",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Usuwa produkt z koszyka",
+              "fullTitle": "Demoblaze - Koszyk Usuwa produkt z koszyka",
+              "timedOut": null,
+              "duration": 2622,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Add to cart').click();\ncy.on('window:alert', () => {});\ncy.visit('/cart.html');\ncy.get('#tbodyid > tr').first().within(() => {\n  cy.contains('Delete').click();\n});\ncy.wait(500);\ncy.get('#tbodyid > tr').should('have.length', 0);",
+              "err": {},
+              "uuid": "1f0fe374-6511-4862-81f9-c555d0482409",
+              "parentUUID": "880803b4-be9b-4378-8afa-fbc156900e80",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "35401196-8df0-4c48-98f8-21ee2597389c",
+            "1f0fe374-6511-4862-81f9-c555d0482409"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 7061,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "6dd26cba-bdc2-4467-bb65-b88a1f822470",
+      "title": "",
+      "fullFile": "cypress/e2e/checkoput.cy.js",
+      "file": "cypress/e2e/checkoput.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e84b44cf-dc25-499b-8db7-1ccec8f32240",
+          "title": "Demoblaze - Place Order",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Składa zamówienie przez modal Place Order",
+              "fullTitle": "Demoblaze - Place Order Składa zamówienie przez modal Place Order",
+              "timedOut": null,
+              "duration": 5215,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Place Order').click();\ncy.get('#name').type('Adam Kowalski');\ncy.get('#country').type('Poland');\ncy.get('#city').type('Warsaw');\ncy.get('#card').type('4111111111111111');\ncy.get('#month').type('01');\ncy.get('#year').type('2026');\ncy.contains('Purchase').click();\n// demoblaze używa sweetalert — sprawdzamy treść\ncy.get('.sweet-alert').should('be.visible');\ncy.get('.sweet-alert > h2').should('contain', 'Thank you for your purchase!');",
+              "err": {},
+              "uuid": "ed7f0158-4076-4869-8d5e-489360057114",
+              "parentUUID": "e84b44cf-dc25-499b-8db7-1ccec8f32240",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "ed7f0158-4076-4869-8d5e-489360057114"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 5215,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "a95b96ea-e085-4d59-a0b5-1b1e4c5b7090",
+      "title": "",
+      "fullFile": "cypress/e2e/login.cy.js",
+      "file": "cypress/e2e/login.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ab0cdda4-8115-4518-909f-85fe414d1524",
+          "title": "Logowanie",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "poprawne logowanie użytkownika",
+              "fullTitle": "Logowanie poprawne logowanie użytkownika",
+              "timedOut": null,
+              "duration": 3131,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const user = 'test';\nconst pass = 'test';\ncy.visit('https://demoblaze.com');\n// otwarcie okna logowania\ncy.get('#login2').should('be.visible').click();\n// czekamy aż modal się odsłoni\ncy.get('#logInModal', {\n  timeout: 10000\n}).should('be.visible');\n// wpisujemy dane\ncy.get('#loginusername').clear().type(user);\ncy.get('#loginpassword').clear().type(pass);\n// klikamy login\ncy.get('#logInModal .btn-primary').contains('Log in').click({\n  force: true\n});\n// sprawdzamy czy użytkownik jest zalogowany\ncy.contains(`Welcome ${user}`, {\n  timeout: 10000\n}).should('be.visible');",
+              "err": {},
+              "uuid": "31431d91-6777-400a-976e-7f282142b5a7",
+              "parentUUID": "ab0cdda4-8115-4518-909f-85fe414d1524",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "31431d91-6777-400a-976e-7f282142b5a7"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 3131,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "c6dbcd5b-f246-473d-8548-33cc78614455",
+      "title": "",
+      "fullFile": "cypress/e2e/products.cy.js",
+      "file": "cypress/e2e/products.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "554cfedd-725a-4050-91bf-64f833e95753",
+          "title": "Demoblaze - Przegląd produktów",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Filtruje kategorię Laptops i otwiera produkt",
+              "fullTitle": "Demoblaze - Przegląd produktów Filtruje kategorię Laptops i otwiera produkt",
+              "timedOut": null,
+              "duration": 2212,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.contains('Laptops').click();\ncy.get('.card-title').should('have.length.greaterThan', 0);\ncy.contains('Sony vaio i5').click();\ncy.get('.name').should('contain', 'Sony vaio i5');\ncy.get('.price-container').should('contain', '$');",
+              "err": {},
+              "uuid": "1acd4e3c-d8a8-4d14-b141-4d30b3df3cd5",
+              "parentUUID": "554cfedd-725a-4050-91bf-64f833e95753",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "1acd4e3c-d8a8-4d14-b141-4d30b3df3cd5"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2212,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "d340b5af-5ace-470d-b088-dc01a23d54dd",
+      "title": "",
+      "fullFile": "cypress/e2e/signup.cy.js",
+      "file": "cypress/e2e/signup.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5b8831ec-3438-468f-ae3c-b8adc5aa911f",
+          "title": "Rejestracja",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "poprawna rejestracja nowego użytkownika",
+              "fullTitle": "Rejestracja poprawna rejestracja nowego użytkownika",
+              "timedOut": null,
+              "duration": 1920,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const user = 'user' + Date.now();\nconst pass = 'Test123!';\ncy.visit('https://demoblaze.com');\n// otwarcie modalu rejestracji\ncy.get('#signin2').should('be.visible').click();\n// upewniamy się że modal jest widoczny\ncy.get('#signInModal', {\n  timeout: 10000\n}).should('be.visible');\n// uzupełniamy formularz\ncy.get('#sign-username').type(user);\ncy.get('#sign-password').type(pass);\n// klikamy w Sign up\ncy.get('#signInModal .btn-primary').contains('Sign up').click({\n  force: true\n});\n// obsługa alertu\ncy.on('window:alert', tekst => {\n  expect(tekst).to.include('Sign up successful.');\n});",
+              "err": {},
+              "uuid": "32e0a1b8-5116-41f0-a482-19b4cff1b0e1",
+              "parentUUID": "5b8831ec-3438-468f-ae3c-b8adc5aa911f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "32e0a1b8-5116-41f0-a482-19b4cff1b0e1"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1920,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
