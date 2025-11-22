@@ -1,4 +1,10 @@
 {
-  "valid": { "username": "demotest", "password": "123456" },
-  "invalid": { "username": "wrong", "password": "error" }
+  "validUser": {
+    "username": "cypressTestUser2024",
+    "password": "TestPassword123!"
+  },
+  "invalidUser": {
+    "username": "nieistniejacyUser999",
+    "password": "bladneHaslo123"
+  }
 }

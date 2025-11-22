@@ -1,23 +1,15 @@
 {
-  "name": "cypress-testy-",
+  "name": "demoblaze-cypress-tests",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Testy E2E dla demoblaze.com - Laboratorium 3",
+  "author": "Kacper",
   "scripts": {
-  "cy:run": "cypress run",
-  "cy:report:merge": "npx mochawesome-merge cypress/reports/*.json > cypress/reports/merged.json",
-  "cy:report:generate": "npx marge cypress/reports/merged.json -o cypress/reports",
-  "cy:full": "npm run cy:run && npm run cy:report:merge && npm run cy:report:generate"
-},
-
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run"
+  },
   "devDependencies": {
-    "cypress": "^15.7.0",
-    "mochawesome": "^7.1.4",
-    "mochawesome-merge": "^5.0.0",
-    "mochawesome-report-generator": "^6.3.2"
+    "cypress": "^13.6.0",
+    "cypress-mochawesome-reporter": "^3.8.2"
   }
 }

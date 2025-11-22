@@ -1,0 +1,18 @@
+{
+  "validOrder": {
+    "name": "Jan Kowalski",
+    "country": "Polska",
+    "city": "Warszawa",
+    "card": "4111111111111111",
+    "month": "12",
+    "year": "2026"
+  },
+  "partialOrder": {
+    "name": "Anna Nowak",
+    "country": "",
+    "city": "Kraków",
+    "card": "",
+    "month": "",
+    "year": "2025"
+  }
+}
